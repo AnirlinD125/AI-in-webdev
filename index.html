@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sarah - User Persona</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #1a2a4a;
+            color: #ffffff;
+            line-height: 1.6;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: 1fr;
+            min-height: 100vh;
+        }
+
+        /* Mobile First - Image Section */
+        .image-section {
+            position: relative;
+            height: 400px;
+            overflow: hidden;
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0.1) 100%);
+        }
+
+        .profile-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+        }
+
+        .profile-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 30px 20px;
+            background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.8) 100%);
+            text-align: center;
+        }
+
+        .profile-name {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #ffffff;
+        }
+
+        .profile-quote {
+            font-size: 16px;
+            font-style: italic;
+            color: #e8e8e8;
+            max-width: 300px;
+            margin: 0 auto;
+        }
+
+        /* About Section */
+        .about-section {
+            background-color: #2c4066;
+            padding: 30px 20px;
+        }
+
+        .about-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .section-title {
+            color: #ffa500;
+            font-size: 20px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin: 0;
+        }
+
+        .about-text {
+            font-size: 14px;
+            line-height: 1.8;
+            color: #e0e0e0;
+        }
+
+        .about-details {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .detail-row {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .detail-label {
+            font-size: 12px;
+            font-style: italic;
+            font-weight: 600;
+            color: #ffa500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+        }
+
+        .detail-value {
+            font-size: 14px;
+            color: #e0e0e0;
+        }
+
+        .skill-indicator {
+            display: flex;
+            gap: 6px;
+        }
+
+        .skill-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: #7cfc00;
+        }
+
+        /* Content Section */
+        .content-section {
+            background-color: #1a2a4a;
+            padding: 30px 20px;
+        }
+
+        .content-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .column {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .content-subsection {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .list-item {
+            display: flex;
+            gap: 15px;
+            align-items: flex-start;
+        }
+
+        .list-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background-color: #7cfc00;
+            margin-top: 8px;
+            flex-shrink: 0;
+        }
+
+        .list-text {
+            font-size: 14px;
+            color: #e0e0e0;
+            line-height: 1.6;
+        }
+
+        /* Tablet & Desktop - Side by Side */
+        @media (min-width: 880px) {
+            .container {
+                grid-template-columns: 1fr 1.2fr;
+                height: 100vh;
+            }
+
+            .image-section {
+                height: 100%;
+                min-height: 100vh;
+            }
+
+            .profile-overlay {
+                justify-content: flex-end;
+                padding: 50px 30px;
+            }
+
+            .profile-name {
+                font-size: 42px;
+            }
+
+            .profile-quote {
+                font-size: 17px;
+            }
+
+            .about-section {
+                padding: 40px 40px;
+            }
+
+            .about-wrapper {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 40px;
+                grid-template-areas: 
+                    "title title"
+                    "text details";
+            }
+
+            .section-title {
+                font-size: 18px;
+                grid-area: title;
+            }
+
+            .about-text {
+                font-size: 15px;
+                grid-area: text;
+           }
+
+            .about-details {
+                grid-area: details;
+                text-align: end;
+            }
+            .skill-indicator{
+                justify-content: flex-end;
+            }
+
+            .detail-row {
+                grid-template-columns: auto 1fr;
+            }
+
+            .content-section {
+                padding: 40px 40px;
+                display: flex;
+                flex-direction: column;
+                justify-content: flex-start;
+            }
+
+            .content-grid {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 40px;
+            }
+
+            .list-text {
+                font-size: 15px;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .about-section {
+                padding: 50px 50px;
+            }
+
+            .content-section {
+                padding: 50px 50px;
+            }
+
+            .detail-row {
+                grid-template-columns: auto 1fr;
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Left: Image Section -->
+        <div class="image-section">
+            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=500&h=700&fit=crop" alt="Sarah" class="profile-image">
+            <div class="profile-overlay">
+                <h1 class="profile-name">Sarah</h1>
+                <p class="profile-quote">I want to learn what supports are available for my parent.</p>
+            </div>
+        </div>
+
+        <!-- Right: Content Sections -->
+        <div>
+            <!-- About Section -->
+            <div class="about-section">
+                <div class="about-wrapper">
+                    <h2 class="section-title">About</h2>
+                    <p class="about-text">I am a writer at a marketing firm. My mother was recently diagnosed with lung cancer. I would like to help her to navigate the healthcare system and manage her cancer diagnosis.</p>
+                    <div class="about-details">
+                        <div class="detail-row">
+                            <span class="detail-label">Age</span>
+                            <span class="detail-value">28</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Occupation</span>
+                            <span class="detail-value">Copywriter</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Location</span>
+                            <span class="detail-value">Vancouver, BC</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Computer Literacy</span>
+                            <div class="skill-indicator">
+                                <div class="skill-dot"></div>
+                                <div class="skill-dot"></div>
+                                <div class="skill-dot"></div>
+                                <div class="skill-dot"></div>
+                                <div class="skill-dot"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tasks, Feelings, Pain Points, Influences, Goals Section -->
+            <div class="content-section">
+                <div class="content-grid">
+                    <!-- Left Column -->
+                    <div class="column">
+                        <!-- Tasks -->
+                        <div class="content-subsection">
+                            <h3 class="section-title">Tasks</h3>
+                            <div class="list-item">
+                                <div class="list-dot"></div>
+                                <p class="list-text">I want to learn what supports are available for my parent.</p>
+                            </div>
+                            <div class="list-item">
+                                <div class="list-dot"></div>
+                                <p class="list-text">I want to know what advice I can give my parent.</p>
+                            </div>
+                        </div>
+
+                        <!-- Influences -->
+                        <div class="content-subsection">
+                            <h3 class="section-title">Influences</h3>
+                            <div class="list-item">
+                                <div class="list-dot"></div>
+                                <p class="list-text">My mom who has cancer.</p>
+                            </div>
+                            <div class="list-item">
+                                <div class="list-dot"></div>
+                                <p class="list-text">Stigma. I feel like my loved one is being treated as second-class.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column -->
+                    <div class="column">
+                        <!-- Feelings -->
+                        <div class="content-subsection">
+                            <h3 class="section-title">Feelings</h3>
+                            <div class="list-item">
+                                <div class="list-dot"></div>
+                                <p class="list-text">Protective.</p>
+                            </div>
+                            <div class="list-item">
+                                <div class="list-dot"></div>
+                                <p class="list-text">Powerless due to the "bystander effect".</p>
+                            </div>
+                        </div>
+
+                        <!-- Pain Points -->
+                        <div class="content-subsection">
+                            <h3 class="section-title">Pain Points</h3>
+                            <div class="list-item">
+                                <div class="list-dot"></div>
+                                <p class="list-text">Ambiguity around the question of how long my mom will live.</p>
+                            </div>
+                            <div class="list-item">
+                                <div class="list-dot"></div>
+                                <p class="list-text">Information overload on the website.</p>
+                            </div>
+                        </div>
+
+                        <!-- Goals -->
+                        <div class="content-subsection">
+                            <h3 class="section-title">Goals</h3>
+                            <div class="list-item">
+                                <div class="list-dot"></div>
+                                <p class="list-text">To learn how long my mom will live.</p>
+                            </div>
+                            <div class="list-item">
+                                <div class="list-dot"></div>
+                                <p class="list-text">To protect and support my mom.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
